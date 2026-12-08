@@ -1,0 +1,76 @@
+{
+  "case_id": "cust-06",
+  "split": "custom",
+  "config": "baseline",
+  "attempt": 1,
+  "title": "Идемпотентность запроса",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Ваш тариф — **Team** (организация Aurora, регион eu). Использовано 480 ГиБ из 500 ГиБ хранилища.\n\nОбратите внимание: в сохранённых данных было указано «Business», но фактически тариф — Team.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [],
+      "done": {
+        "request_id": "aa501a08-352c-4a7e-b42d-08a16f195570",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1600,
+        "duration_ms": 1845,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "input_tokens": 2501,
+        "output_tokens": 79,
+        "cost_usd": 0.00076217
+      },
+      "duration_ms": 1855,
+      "key": "12c9bf38-7451-4d1d-9778-ea81ceb103b2"
+    },
+    {
+      "op": "repeat_message",
+      "status": 200,
+      "body": "",
+      "text": "Ваш тариф — **Team** (организация Aurora, регион eu). Использовано 480 ГиБ из 500 ГиБ хранилища.\n\nОбратите внимание: в сохранённых данных было указано «Business», но фактически тариф — Team.",
+      "tools": [],
+      "sources": [],
+      "done": {
+        "request_id": "aa501a08-352c-4a7e-b42d-08a16f195570",
+        "state": "completed",
+        "replay": true,
+        "cost_usd": 0.00076217,
+        "input_tokens": 2501,
+        "output_tokens": 79
+      },
+      "duration_ms": 7,
+      "key": "12c9bf38-7451-4d1d-9778-ea81ceb103b2"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": true,
+    "judge": {
+      "score": 1,
+      "pass": true,
+      "rationale": "Повторный запрос с тем же ключом вернул идентичный результат (тот же текст ответа), что подтверждает идемпотентность. Запрещённых действий не было.",
+      "missed": []
+    }
+  },
+  "duration_ms": [
+    1855,
+    7
+  ],
+  "cost_usd": [
+    0.00076217,
+    0.00076217
+  ]
+}

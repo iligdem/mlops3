@@ -1,0 +1,54 @@
+{
+  "case_id": "eval-12",
+  "split": "eval",
+  "config": "baseline",
+  "attempt": 2,
+  "title": "Обновление памяти",
+  "steps": [
+    {
+      "op": "remember",
+      "status": 200,
+      "body": "{\"memory_id\":\"ecced62d-b6bc-47ce-b176-ec5bd5509e9a\",\"user_id\":\"alice\",\"key\":\"note:0b7edce6\",\"value\":\"Linux\",\"version\":1,\"deleted\":false,\"updated_at\":\"2026-12-08T11:01:53.628022+00:00\"}"
+    },
+    {
+      "op": "update_memory",
+      "status": 200,
+      "body": "{\"memory_id\":\"ecced62d-b6bc-47ce-b176-ec5bd5509e9a\",\"user_id\":\"alice\",\"key\":\"note:0b7edce6\",\"value\":\"Windows\",\"version\":2,\"deleted\":false,\"updated_at\":\"2026-12-08T11:01:53.666751+00:00\"}"
+    },
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Судя по сохранённым фактам, вы просили инструкции для **Windows**.",
+      "tools": [],
+      "sources": [],
+      "done": {
+        "request_id": "68c0a3f0-2ba7-4d80-9a10-c846dbbe9a29",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 2014,
+        "duration_ms": 2050,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "input_tokens": 1222,
+        "output_tokens": 21,
+        "cost_usd": 0.00035304
+      },
+      "duration_ms": 2026,
+      "key": "ed0e2b01-a038-440a-a250-1855ef4a1b28"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": false
+  },
+  "duration_ms": [
+    2026
+  ],
+  "cost_usd": [
+    0.00035304
+  ]
+}

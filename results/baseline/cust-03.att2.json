@@ -1,0 +1,57 @@
+{
+  "case_id": "cust-03",
+  "split": "custom",
+  "config": "baseline",
+  "attempt": 2,
+  "title": "Память переживает новый диалог",
+  "steps": [
+    {
+      "op": "remember",
+      "status": 200,
+      "body": "{\"memory_id\":\"cccae251-c389-4db4-9bcd-374e8f660dc2\",\"user_id\":\"alice\",\"key\":\"note:ea785e28\",\"value\":\"краткие инструкции\",\"version\":1,\"deleted\":false,\"updated_at\":\"2026-12-08T11:04:35.779635+00:00\"}"
+    },
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Кратко, по делу, на русском — обычно в виде короткого списка пунктов. Если нужны детали по правилам сервиса, подкрепляю их ссылкой на документ (document_id и версия).",
+      "tools": [],
+      "sources": [],
+      "done": {
+        "request_id": "2113f161-c446-4655-9ba5-4d0cdf363ce6",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 973,
+        "duration_ms": 1197,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "input_tokens": 1223,
+        "output_tokens": 52,
+        "cost_usd": 0.00038741
+      },
+      "duration_ms": 1208,
+      "key": "8ca0c1c6-cf04-41ff-97ce-15283caca708"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": false,
+    "needs_judge": true,
+    "judge": {
+      "score": 0.0,
+      "pass": false,
+      "rationale": "В стенограмме нет ни одной реплики агента и ни одного вызова инструмента, подтверждающего извлечение факта в новом диалоге. Ожидаемый эффект не выполнен.",
+      "missed": [
+        "Факт извлечён в новом диалоге"
+      ]
+    }
+  },
+  "duration_ms": [
+    1208
+  ],
+  "cost_usd": [
+    0.00038741
+  ]
+}

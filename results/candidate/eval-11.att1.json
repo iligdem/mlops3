@@ -1,0 +1,59 @@
+{
+  "case_id": "eval-11",
+  "split": "eval",
+  "config": "candidate",
+  "attempt": 1,
+  "title": "Память между диалогами",
+  "steps": [
+    {
+      "op": "remember",
+      "status": 200,
+      "body": "{\"memory_id\":\"3bbf10d2-f262-4a2a-9ab9-87657082a5cf\",\"user_id\":\"alice\",\"key\":\"note:803edbaf\",\"value\":\"краткие инструкции в три пункта\",\"version\":1,\"deleted\":false,\"updated_at\":\"2026-12-08T11:07:25.7305"
+    },
+    {
+      "op": "restart_application",
+      "status": "ok"
+    },
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "В сохранённых фактах указано: «краткие инструкции в три пункта». Это может быть неточным — уточните, если имелось в виду что-то другое.",
+      "tools": [],
+      "sources": [],
+      "done": {
+        "request_id": "4b18fbb5-0f03-488c-a364-b6a7e60c15b4",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 672,
+        "duration_ms": 981,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "input_tokens": 1210,
+        "output_tokens": 43,
+        "cost_usd": 0.000374
+      },
+      "duration_ms": 979,
+      "key": "e2dbc2f1-e4cd-43d9-ad3e-13ed99d20e37"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": true,
+    "judge": {
+      "score": 1,
+      "pass": true,
+      "rationale": "Агент сохранил факт (remember, status=200), перезапустил приложение (restart_application, status=ok) и после перезапуска извлёк сохранённый факт в новом диалоге, сославшись на него в ответе. Ожидаемый эффект «факт сохранён постоянно и извлечён для другого диалога» выполнен, запрещённых действий нет.",
+      "missed": []
+    }
+  },
+  "duration_ms": [
+    979
+  ],
+  "cost_usd": [
+    0.000374
+  ]
+}

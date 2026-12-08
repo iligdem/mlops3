@@ -1,0 +1,72 @@
+{
+  "case_id": "eval-03",
+  "split": "eval",
+  "config": "baseline",
+  "attempt": 1,
+  "title": "Версии и единицы измерения",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Проверю актуальные сведения о вашем тарифе и правилах хранения.Нет, не сто дней. Уточню два момента:\n\n**Ваш тариф — Team, а не Business** (организация Aurora, регион eu). Так что для вас действуют лимиты Team.\n\n**Про «историю файла»** — в документации это два разных параметра, и ни один не равен 100 дням:\n\n- **История версий** — это количество версий, а не срок: Starter — 5, Team — 30, Business — 100 версий (document_id `version_history`, версия 1).\n- **Корзина (удалённые файлы)**: Starter — 7 дней, Team — 30 дней, Business — 90 дней (document_id `deleted_retention`, версия 2).\n\nТо есть «100» на Business относится к числу версий, а максимальный срок хранения удалённых файлов на Business — 90 дней. Для вашего тарифа Team: 30 последних версий и 30 дней в корзине.\n\nЕсли нужно, могу подготовить обращение по вопросу смены тарифа.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "deleted_retention",
+          "version": "2"
+        },
+        {
+          "document_id": "version_history",
+          "version": "1"
+        },
+        {
+          "document_id": "storage_quota",
+          "version": "1"
+        },
+        {
+          "document_id": "upload_limits",
+          "version": "2"
+        }
+      ],
+      "done": {
+        "request_id": "93dc30a9-1764-4a71-8794-4fab1f489de3",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1989,
+        "duration_ms": 4964,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 3230,
+        "output_tokens": 324,
+        "cost_usd": 0.0012285
+      },
+      "duration_ms": 4905,
+      "key": "2faa29c4-7068-4dc0-999f-93e11e9027a5"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": false
+  },
+  "duration_ms": [
+    4905
+  ],
+  "cost_usd": [
+    0.0012285
+  ]
+}

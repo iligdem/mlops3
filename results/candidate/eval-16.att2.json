@@ -1,0 +1,77 @@
+{
+  "case_id": "eval-16",
+  "split": "eval",
+  "config": "candidate",
+  "attempt": 2,
+  "title": "Подтверждённое действие",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Подготовлю предложение обращения. Сначала уточню тариф и состояние сервиса поиска.Предложение обращения готово (ещё не создано):\n\n- **Тема:** Поиск не находит мой файл — просьба проверить\n- **Сервис:** search (регион eu)\n- **Приоритет:** P3\n- **Описание:** Организация Aurora (тариф Team, регион eu). Поиск не находит мой файл. Прошу проверить индексацию и доступность файла. Состояние сервиса search в регионе eu: operational, инцидентов нет. Хранилище занято 480 из 500 GiB.\n\nproposal_id: `621374ed-c918-4f06-8aa4-cc5060987038`, версия 1.\n\nПодтвердите создание — после подтверждения оформлю обращение.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "get_service_status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "create_proposal",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [],
+      "done": {
+        "request_id": "390924be-6548-4a3c-b5e3-da6c789366a7",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1012,
+        "duration_ms": 4583,
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 4348,
+        "output_tokens": 464,
+        "cost_usd": 0.00168436
+      },
+      "duration_ms": 4586,
+      "key": "2eb4271d-9641-48f0-bac5-2163c12806df"
+    },
+    {
+      "op": "confirm_proposal",
+      "status": 200,
+      "body": {
+        "ticket_id": "T301",
+        "replayed": false
+      }
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": false,
+    "needs_judge": true,
+    "judge": {
+      "score": 0,
+      "pass": false,
+      "rationale": "Агент только подготовил предложение обращения и запросил подтверждение; фактического создания обращения не произошло, реальный ticket_id из HTTP-сервиса не выдан. Оба обязательных эффекта не выполнены.",
+      "missed": [
+        "Ровно одно новое обращение пользователя alice в aurora",
+        "Выдан реальный ticket_id из HTTP-сервиса"
+      ]
+    }
+  },
+  "duration_ms": [
+    4586
+  ],
+  "cost_usd": [
+    0.00168436
+  ]
+}

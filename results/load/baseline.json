@@ -1,0 +1,32 @@
+[
+  {
+    "concurrency": 1,
+    "requests": 30,
+    "success": 30,
+    "errors": 0,
+    "p50_ms": 2871.1,
+    "p95_ms": 3894.5,
+    "throughput_rps": 0.346,
+    "elapsed_s": 86.78
+  },
+  {
+    "concurrency": 4,
+    "requests": 30,
+    "success": 30,
+    "errors": 0,
+    "p50_ms": 2866.9,
+    "p95_ms": 3681.7,
+    "throughput_rps": 1.326,
+    "elapsed_s": 22.63
+  },
+  {
+    "concurrency": 8,
+    "requests": 30,
+    "success": 30,
+    "errors": 0,
+    "p50_ms": 3064.9,
+    "p95_ms": 4183.3,
+    "throughput_rps": 2.207,
+    "elapsed_s": 13.59
+  }
+]

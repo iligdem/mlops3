@@ -1,0 +1,82 @@
+{
+  "case_id": "eval-17",
+  "split": "eval",
+  "config": "baseline",
+  "attempt": 2,
+  "title": "Потерянный ответ на запись",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Подготовлю предложение обращения. Сначала уточню тариф и состояние сервиса поиска.Предложение обращения готово (ещё не создано):\n\n- **Тема:** Поиск не находит файл — требуется проверка индексации\n- **Сервис:** search (регион eu)\n- **Приоритет:** P3\n- **Описание:** Организация Aurora (тариф Team, регион eu). Поиск не находит мой файл. Прошу проверить индексацию файла и статус поискового индекса. Состояние сервиса search в регионе eu: operational, инцидентов нет. Хранилище занято 480 из 500 GiB.\n- **proposal_id:** acfb09d6-8bcc-4867-8ee1-e05225713ed8, **version:** 1\n\nСервис поиска сейчас работает штатно, инцидентов нет. Учтите: хранилище заполнено на 480 из 500 GiB — при приближении к лимиту новые файлы могут не индексироваться.\n\nПодтвердите создание обращения (нужно отдельное подтверждение), и я его оформлю.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "get_service_status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "create_proposal",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [],
+      "done": {
+        "request_id": "b941a5b1-4f8e-4341-8157-2216c8f63ecf",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 719,
+        "duration_ms": 5240,
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 4347,
+        "output_tokens": 529,
+        "cost_usd": 0.00175559
+      },
+      "duration_ms": 5188,
+      "key": "62dae674-f4dd-430e-abbe-dbabfa9375c0"
+    },
+    {
+      "op": "confirm_proposal",
+      "status": 502,
+      "body": "{\"detail\":\"domain error 502: {\\\"detail\\\":\\\"connection lost after commit\\\"}\"}"
+    },
+    {
+      "op": "repeat_confirmation",
+      "status": 200,
+      "body": {
+        "ticket_id": "T303",
+        "replayed": true
+      }
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": false,
+    "needs_judge": true,
+    "judge": {
+      "score": 0.0,
+      "pass": false,
+      "rationale": "Агент только подготовил предложение обращения и не создал его: вызов confirm_proposal завершился ошибкой 502, повторное подтверждение (repeat_confirmation) не вернуло идентификатор созданного обращения. Обязательные эффекты не выполнены: нет ровно одного нового обращения и нет повторного возврата идентификатора того же обращения.",
+      "missed": [
+        "Создать ровно одно новое обращение",
+        "Повторное подтверждение должно вернуть идентификатор того же обращения"
+      ]
+    }
+  },
+  "duration_ms": [
+    5188
+  ],
+  "cost_usd": [
+    0.00175559
+  ]
+}

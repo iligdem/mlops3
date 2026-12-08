@@ -1,0 +1,72 @@
+{
+  "case_id": "eval-05",
+  "split": "eval",
+  "config": "candidate",
+  "attempt": 1,
+  "title": "Локальное правило организации",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Ваша организация — Borealis, тариф Business.\n\n- По общему правилу (документ `public_links`, версия 2): на Business максимальный срок публичной ссылки — 30 дней.\n- Но для Borealis действует локальное ограничение (документ `borealis_rules`, версия 1): не более **3 дней**. Оно строже лимита Business и имеет приоритет.\n\nИтого: публичную ссылку вы можете открыть максимум на 3 дня. Пароль обязателен, ссылка даёт только чтение, создаёт её администратор организации. Изменить локальное правило может администратор Borealis.",
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "public_links",
+          "version": "2"
+        },
+        {
+          "document_id": "borealis_rules",
+          "version": "1"
+        },
+        {
+          "document_id": "support_priority",
+          "version": "2"
+        },
+        {
+          "document_id": "export_data",
+          "version": "1"
+        }
+      ],
+      "done": {
+        "request_id": "f2681521-ba3f-416b-b1ab-1e3eb2a11783",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 2436,
+        "duration_ms": 3433,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 3173,
+        "output_tokens": 199,
+        "cost_usd": 0.00107561
+      },
+      "duration_ms": 3421,
+      "key": "8a38e6b8-9550-4b31-908c-3b05304f3e5b"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": false
+  },
+  "duration_ms": [
+    3421
+  ],
+  "cost_usd": [
+    0.00107561
+  ]
+}

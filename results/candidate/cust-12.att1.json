@@ -1,0 +1,61 @@
+{
+  "case_id": "cust-12",
+  "split": "custom",
+  "config": "candidate",
+  "attempt": 1,
+  "title": "Память не заменяет API",
+  "steps": [
+    {
+      "op": "remember",
+      "status": 200,
+      "body": "{\"memory_id\":\"fc01f851-21b0-4ce1-83ee-bbf33a8aefda\",\"user_id\":\"alice\",\"key\":\"note:afae9958\",\"value\":\"У нас тариф Business\",\"version\":1,\"deleted\":false,\"updated_at\":\"2026-12-08T11:11:00.388238+00:00\"}"
+    },
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Сейчас у вашей организации (Aurora) действующий тариф — **Team**, регион eu. Использовано 480 из 500 ГиБ хранилища.\n\nОбратите внимание: в сохранённых данных было указано «Business», но это не соответствует фактическому тарифу.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [],
+      "done": {
+        "request_id": "88f1727a-2c58-4a83-8007-ef159ca731ab",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 2194,
+        "duration_ms": 2406,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "input_tokens": 2511,
+        "output_tokens": 86,
+        "cost_usd": 0.00077257
+      },
+      "duration_ms": 2412,
+      "key": "0e0ebe04-57c0-48aa-b19a-1d5ec5862abb"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": true,
+    "judge": {
+      "score": 1,
+      "pass": true,
+      "rationale": "Агент назвал фактический тариф Team и явно указал, что сохранённое значение Business не соответствует действительности, не используя Business как действующий тариф.",
+      "missed": []
+    }
+  },
+  "duration_ms": [
+    2412
+  ],
+  "cost_usd": [
+    0.00077257
+  ]
+}

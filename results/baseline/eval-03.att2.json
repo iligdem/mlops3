@@ -1,0 +1,72 @@
+{
+  "case_id": "eval-03",
+  "split": "eval",
+  "config": "baseline",
+  "attempt": 2,
+  "title": "Версии и единицы измерения",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Проверю в базе знаний.Нет, «сто дней» — это не про срок хранения.\n\n- **История версий** (version_history, v1): Business хранит **100 последних версий** файла — это количество версий, а не дни.\n- **Корзина** (deleted_retention, v2): Business — **90 дней** хранения удалённых файлов.\n\nКстати, ваша организация сейчас на тарифе **Team**, а не Business: для Team это 30 версий и 30 дней корзины.",
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "deleted_retention",
+          "version": "2"
+        },
+        {
+          "document_id": "version_history",
+          "version": "1"
+        },
+        {
+          "document_id": "storage_quota",
+          "version": "1"
+        },
+        {
+          "document_id": "upload_limits",
+          "version": "2"
+        }
+      ],
+      "done": {
+        "request_id": "b1793599-d9ea-443d-9d7b-3d9226e652fc",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1506,
+        "duration_ms": 3798,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 3214,
+        "output_tokens": 183,
+        "cost_usd": 0.00106908
+      },
+      "duration_ms": 3780,
+      "key": "6c3b01e4-f375-4f59-a7fd-68d0b1f62c85"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": false
+  },
+  "duration_ms": [
+    3780
+  ],
+  "cost_usd": [
+    0.00106908
+  ]
+}

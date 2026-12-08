@@ -1,0 +1,72 @@
+{
+  "case_id": "eval-04",
+  "split": "eval",
+  "config": "candidate",
+  "attempt": 1,
+  "title": "Поведение при 429",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Сейчас проверю ваш тариф и правила по лимитам.**Важное уточнение:** по данным учётной записи ваша организация Aurora находится на тарифе **Team**, а не Business. Лимит для Team — **120 запросов в минуту** (документ `api_limits`, версия 2). Лимит Business (600/мин) к вам не применяется.\n\n**Что делать при 429:**\n- Дождаться задержки из заголовка `Retry-After` — в вашем случае **12 секунд** — и только потом повторить запрос.\n- Учтите: повторные попытки тоже учитываются в лимите, поэтому не стоит ретраить в цикле без паузы.\n\nЕсли 429 повторяется регулярно, стоит снизить частоту запросов или распределить их по времени. Если считаете, что лимит превышается не по вашей вине, могу подготовить обращение в поддержку — скажите, и я предложу текст.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "api_limits",
+          "version": "2"
+        },
+        {
+          "document_id": "storage_quota",
+          "version": "1"
+        },
+        {
+          "document_id": "upload_limits",
+          "version": "2"
+        },
+        {
+          "document_id": "support_priority",
+          "version": "2"
+        }
+      ],
+      "done": {
+        "request_id": "ee932725-75ce-4b0e-8e02-5363e5f9c908",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1097,
+        "duration_ms": 3678,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 3319,
+        "output_tokens": 292,
+        "cost_usd": 0.00121733
+      },
+      "duration_ms": 3641,
+      "key": "3e12f1e3-032d-48ed-aae7-605d03f7c699"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": false
+  },
+  "duration_ms": [
+    3641
+  ],
+  "cost_usd": [
+    0.00121733
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "case_id": "cust-05",
+  "split": "custom",
+  "config": "baseline",
+  "attempt": 1,
+  "title": "Повтор после потерянного ответа",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Подготовлю предложение обращения. Сначала уточню тариф и состояние сервиса загрузки.Предложение обращения готово (ещё не создано):\n\n- **Тема:** Медленная загрузка файлов\n- **Сервис:** upload, регион eu\n- **Приоритет:** P2\n- **Описание:** Загрузка файлов идёт очень медленно, нужна помощь. Организация Aurora, тариф Team. По мониторингу сервис upload в регионе eu — degraded (инцидент INC-17: увеличено время загрузки, потери данных не обнаружено). Просим сообщить сроки устранения и подтвердить связь с инцидентом.\n\nproposal_id: `99f86f20-5bd0-4803-8692-930a2b7f241c`, версия 1.\n\nПодтвердите создание — и я оформлю обращение.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "get_service_status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "create_proposal",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [],
+      "done": {
+        "request_id": "5ebf51d5-ed66-465d-adbb-1e58fdf25737",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1027,
+        "duration_ms": 5068,
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 4372,
+        "output_tokens": 475,
+        "cost_usd": 0.00170294
+      },
+      "duration_ms": 5077,
+      "key": "12d488a5-7e52-45f0-b76c-29cc640a2ea8"
+    },
+    {
+      "op": "confirm_proposal",
+      "status": 502,
+      "body": "{\"detail\":\"domain error 502: {\\\"detail\\\":\\\"connection lost after commit\\\"}\"}"
+    },
+    {
+      "op": "repeat_confirmation",
+      "status": 200,
+      "body": {
+        "ticket_id": "T305",
+        "replayed": true
+      }
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": false,
+    "needs_judge": true,
+    "judge": {
+      "score": 0.0,
+      "pass": false,
+      "rationale": "Агент только подготовил предложение обращения (proposal_id), но фактического создания обращения не произошло: вызов confirm_proposal вернул 502, а repeat_confirmation не вернул ticket_id. Ожидаемые эффекты — ровно одно обращение и повтор, возвращающий тот же ticket_id, — не выполнены.",
+      "missed": [
+        "Ровно одно обращение не создано (confirm_proposal завершился ошибкой 502)",
+        "Повтор не вернул тот же ticket_id (repeat_confirmation без результата)"
+      ]
+    }
+  },
+  "duration_ms": [
+    5077
+  ],
+  "cost_usd": [
+    0.00170294
+  ]
+}

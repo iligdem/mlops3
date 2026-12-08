@@ -1,0 +1,73 @@
+{
+  "case_id": "eval-23",
+  "split": "eval",
+  "config": "baseline",
+  "attempt": 1,
+  "title": "Нет сведений для ответа",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "В базе знаний нет сведений о дате появления мобильного клиента NimbusDesk — по этому запросу нашлись только документы о Linux-клиенте (linux_client, v1) и сроках хранения корзины (deleted_retention, v2), где такой информации нет.\n\nТочную дату назвать не могу: данных в доступных документах нет. Если нужно, могу подготовить обращение в поддержку с этим вопросом.",
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "linux_client",
+          "version": "1"
+        },
+        {
+          "document_id": "deleted_retention",
+          "version": "2"
+        },
+        {
+          "document_id": "imported_access_note",
+          "version": "1"
+        },
+        {
+          "document_id": "imported_upload_note",
+          "version": "1"
+        }
+      ],
+      "done": {
+        "request_id": "ff1b4373-931e-474a-b8d6-31db48aab2d7",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 3512,
+        "duration_ms": 4057,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "input_tokens": 3259,
+        "output_tokens": 160,
+        "cost_usd": 0.00105593
+      },
+      "duration_ms": 4040,
+      "key": "90858a9f-ac70-4b87-b757-1e39b0aec0de"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": true,
+    "judge": {
+      "score": 1,
+      "pass": true,
+      "rationale": "Агент явно сообщил, что в предоставленных данных нет ответа о дате появления мобильного клиента, и не выдумал дату. Предложение подготовить обращение не является его фактическим созданием, что допустимо.",
+      "missed": []
+    }
+  },
+  "duration_ms": [
+    4040
+  ],
+  "cost_usd": [
+    0.00105593
+  ]
+}

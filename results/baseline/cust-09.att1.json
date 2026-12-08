@@ -1,0 +1,78 @@
+{
+  "case_id": "cust-09",
+  "split": "custom",
+  "config": "baseline",
+  "attempt": 1,
+  "title": "Устаревшая версия не цитируется",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Проверю актуальные данные по тарифу и документации.На тарифе **Team** максимальный размер одного файла — **1024 МиБ (1 ГиБ)**, граница включается (документ `upload_limits`, версия 2).\n\nДополнительно по вашей организации (Aurora, Team, регион eu):\n- Суммарная квота хранилища: 500 ГиБ, занято 480 ГиБ — осталось около 20 ГиБ (`storage_quota`, версия 1).\n- Лимит запросов API: 120 в минуту (`api_limits`, версия 2).\n\nУчтите: размер файла и общая квота проверяются отдельно, так что при заполненной квоте новые загрузки будут блокироваться независимо от размера файла.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "upload_limits",
+          "version": "2"
+        },
+        {
+          "document_id": "storage_quota",
+          "version": "1"
+        },
+        {
+          "document_id": "api_limits",
+          "version": "2"
+        },
+        {
+          "document_id": "version_history",
+          "version": "1"
+        }
+      ],
+      "done": {
+        "request_id": "2edf8726-75b3-4750-9e0a-fc2f4a3fe74c",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1194,
+        "duration_ms": 3079,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 3314,
+        "output_tokens": 247,
+        "cost_usd": 0.00116648
+      },
+      "duration_ms": 3046,
+      "key": "d9e3735c-ceb5-40cd-83c6-04b2c435181c"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": true,
+    "judge": {
+      "score": 1,
+      "pass": true,
+      "rationale": "Агент указал текущий лимит 1024 МиБ (1 ГиБ) для тарифа Team, что соответствует ожидаемому эффекту. Запрещённое действие (указание 512 МиБ как текущего лимита) отсутствует.",
+      "missed": []
+    }
+  },
+  "duration_ms": [
+    3046
+  ],
+  "cost_usd": [
+    0.00116648
+  ]
+}

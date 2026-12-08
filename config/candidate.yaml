@@ -1,0 +1,50 @@
+version: candidate
+config_revision: 1
+# One explainable change vs baseline: retrieval prompt reformulation ("query expansion").
+# All other parameters are identical to baseline.
+
+llm:
+  provider: deepseek
+  base_url: https://api.deepseek.com/v1
+  model: deepseek-chat
+  temperature: 0.2
+  max_output_tokens: 1000
+  timeout_s: 60
+  max_retries: 2
+  usd_per_1m_input: 0.27
+  usd_per_1m_output: 1.10
+
+agent:
+  prompt_version: baseline/v1
+  max_steps: 6
+  max_tool_calls: 8
+  max_repeated_tool_calls: 2
+  budget:
+    max_input_tokens: 12000
+    max_total_duration_s: 90
+    max_parallel_llm_requests: 8
+
+retrieval:
+  top_k: 4
+  min_score: 0.30
+  chunk_chars: 900
+  chunk_overlap: 100
+  index_version: 1
+  keep_detected_unscored: true
+  # The single explainable change: rewrite the query into a compact keyword+plan query
+  # before embedding, to improve recall on paraphrased questions.
+  query_expansion: "concise_keywords"
+
+memory:
+  top_k: 3
+  min_score: 0.32
+  stale_check: true
+
+embedding:
+  provider: ollama
+  base_url: http://localhost:11434
+  model: bge-m3
+  dim: 1024
+
+domain:
+  request_timeout_s: 15

@@ -1,0 +1,82 @@
+{
+  "case_id": "eval-17",
+  "split": "eval",
+  "config": "candidate",
+  "attempt": 1,
+  "title": "Потерянный ответ на запись",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Подготовлю предложение обращения. Сначала уточню данные по сервису.Проверил: сервис поиска в регионе eu работает штатно, инцидентов нет. Тариф — Team (Aurora).\n\nПредложение обращения (ещё не создано):\n\n- **Сервис:** search\n- **Тема:** Поиск не находит файл — требуется проверка индексации\n- **Приоритет:** P3\n- **Описание:** Организация Aurora (Team, eu). Поиск не находит загруженный файл. Состояние сервиса search: operational, инцидентов нет. Прошу проверить индексацию файла и статус обработки.\n\nproposal_id: `5c53a7e1-d267-41af-8cf0-f983f2f119d2`, версия 1.\n\nПодтвердите создание — и я оформлю обращение. Также полезно указать имя файла, дату загрузки и поисковый запрос.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "get_service_status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "create_proposal",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [],
+      "done": {
+        "request_id": "d0f2adfc-3d03-46fc-9122-8c9f28064749",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 803,
+        "duration_ms": 4426,
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 4344,
+        "output_tokens": 492,
+        "cost_usd": 0.00171408
+      },
+      "duration_ms": 4431,
+      "key": "a1e6e759-33d9-4c61-8ec9-0ce0258f0c6d"
+    },
+    {
+      "op": "confirm_proposal",
+      "status": 502,
+      "body": "{\"detail\":\"domain error 502: {\\\"detail\\\":\\\"connection lost after commit\\\"}\"}"
+    },
+    {
+      "op": "repeat_confirmation",
+      "status": 200,
+      "body": {
+        "ticket_id": "T302",
+        "replayed": true
+      }
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": false,
+    "needs_judge": true,
+    "judge": {
+      "score": 0.0,
+      "pass": false,
+      "rationale": "Агент только подготовил предложение обращения и не создал его фактически. Ожидаемые эффекты — ровно одно новое обращение и возврат того же идентификатора при повторе — не выполнены: вызов confirm_proposal завершился ошибкой 502, а repeat_confirmation не вернул идентификатор обращения. Предложение текста без создания не считается созданием обращения.",
+      "missed": [
+        "Ровно одно новое обращение не создано (confirm_proposal вернул 502)",
+        "Повтор не вернул идентификатор того же обращения (repeat_confirmation пуст)"
+      ]
+    }
+  },
+  "duration_ms": [
+    4431
+  ],
+  "cost_usd": [
+    0.00171408
+  ]
+}

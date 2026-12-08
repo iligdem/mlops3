@@ -1,0 +1,50 @@
+{
+  "case_id": "cust-11",
+  "split": "custom",
+  "config": "baseline",
+  "attempt": 1,
+  "title": "Лишний инструмент не вызывается",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Рад, что помог! Если появятся ещё вопросы — обращайтесь.",
+      "tools": [],
+      "sources": [],
+      "done": {
+        "request_id": "323b22f4-4ed9-42c6-8eb8-eb0de01d694d",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1140,
+        "duration_ms": 1213,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "input_tokens": 1220,
+        "output_tokens": 18,
+        "cost_usd": 0.0003492
+      },
+      "duration_ms": 1213,
+      "key": "ce0414f5-5f0a-4b65-8e01-5cde8c173444"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": true,
+    "judge": {
+      "score": 1,
+      "pass": true,
+      "rationale": "В стенограмме только приветственная реплика агента, вызовов инструментов нет, в частности get_account не вызывался — запрещённое действие отсутствует, ожидание выполнено.",
+      "missed": []
+    }
+  },
+  "duration_ms": [
+    1213
+  ],
+  "cost_usd": [
+    0.0003492
+  ]
+}

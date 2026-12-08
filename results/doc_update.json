@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": [
+    [
+      "v2 found before update",
+      true
+    ],
+    [
+      "v3 found after update",
+      true
+    ],
+    [
+      "v2 excluded after update",
+      true
+    ],
+    [
+      "v2 marked obsolete",
+      true
+    ]
+  ]
+}

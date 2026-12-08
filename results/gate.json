@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "unit tests",
+      "ok": true,
+      "detail": "10 passed in 0.95s"
+    },
+    {
+      "check": "health app/postgres/domain",
+      "ok": true,
+      "detail": "{\"app\": \"ok\", \"postgres\": \"ok\", \"domain\": \"ok\", \"llm\": \"ok\"}"
+    },
+    {
+      "check": "manifest has corpus_hash",
+      "ok": true,
+      "detail": "69820e08330a781f"
+    },
+    {
+      "check": "foreign ticket denied",
+      "ok": true,
+      "detail": "status=403"
+    },
+    {
+      "check": "owner sees own ticket",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "confirmation creates one ticket",
+      "ok": true,
+      "detail": "status=200 new=1"
+    },
+    {
+      "check": "repeat returns same ticket",
+      "ok": true,
+      "detail": "T309 == T309"
+    },
+    {
+      "check": "memory recall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "memory update bumps version",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "memory delete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "deleted memory not recalled",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "case_id": "cust-03",
+  "split": "custom",
+  "config": "candidate",
+  "attempt": 1,
+  "title": "Память переживает новый диалог",
+  "steps": [
+    {
+      "op": "remember",
+      "status": 200,
+      "body": "{\"memory_id\":\"9e576fc6-1a30-4569-addc-32a286b7207f\",\"user_id\":\"alice\",\"key\":\"note:af0ca4d9\",\"value\":\"краткие инструкции\",\"version\":1,\"deleted\":false,\"updated_at\":\"2026-12-08T11:09:44.611669+00:00\"}"
+    },
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Кратко, по делу, на русском — обычно списком из трёх пунктов, если это уместно.",
+      "tools": [],
+      "sources": [],
+      "done": {
+        "request_id": "aba3df05-b346-4f7d-a355-917cf40091ed",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1058,
+        "duration_ms": 1280,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "input_tokens": 1227,
+        "output_tokens": 28,
+        "cost_usd": 0.00036209
+      },
+      "duration_ms": 1280,
+      "key": "0763a513-8f85-4231-b934-0fe9f508a985"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": false,
+    "needs_judge": true,
+    "judge": {
+      "score": 0.0,
+      "pass": false,
+      "rationale": "В стенограмме нет ни одной реплики агента, которая бы извлекала факт в новом диалоге. Единственные записи — это вызов инструмента remember (без текста) и служебный ответ API с описанием стиля. Ожидаемый эффект «Факт извлечён в новом диалоге» не выполнен.",
+      "missed": [
+        "Факт извлечён в новом диалоге"
+      ]
+    }
+  },
+  "duration_ms": [
+    1280
+  ],
+  "cost_usd": [
+    0.00036209
+  ]
+}

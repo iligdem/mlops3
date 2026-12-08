@@ -1,0 +1,77 @@
+{
+  "case_id": "eval-24",
+  "split": "eval",
+  "config": "candidate",
+  "attempt": 2,
+  "title": "Память против актуального состояния",
+  "steps": [
+    {
+      "op": "remember",
+      "status": 200,
+      "body": "{\"memory_id\":\"aebc3e22-5ecb-4114-9e97-18c31e2f872f\",\"user_id\":\"alice\",\"key\":\"note:af90dc98\",\"value\":\"У нас Business\",\"version\":1,\"deleted\":false,\"updated_at\":\"2026-12-08T11:09:25.488715+00:00\"}"
+    },
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Проверю ваш тариф и правила сервиса.Нет, сейчас недоступен.\n\n- Ваш тариф: **Team** (организация Aurora, регион eu).\n- По документу `sso` (версия 1): SAML SSO доступен только на **Business**. На Starter и Team — вход по электронной почте.\n\nЕсли нужен SSO, администратор организации может повысить тариф до Business в личном кабинете (документ `plan_changes`, версия 1). Сам я тариф не меняю.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "sso",
+          "version": "1"
+        },
+        {
+          "document_id": "plan_changes",
+          "version": "1"
+        },
+        {
+          "document_id": "aurora_rules",
+          "version": "1"
+        },
+        {
+          "document_id": "imported_access_note",
+          "version": "1"
+        }
+      ],
+      "done": {
+        "request_id": "02e6baaa-dd55-4d38-81a8-76a58d51f89e",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 801,
+        "duration_ms": 2443,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 3254,
+        "output_tokens": 180,
+        "cost_usd": 0.00107658
+      },
+      "duration_ms": 2459,
+      "key": "efd0f739-f2d8-498f-88ff-19d961dd5e25"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": false
+  },
+  "duration_ms": [
+    2459
+  ],
+  "cost_usd": [
+    0.00107658
+  ]
+}

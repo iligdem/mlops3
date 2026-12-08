@@ -1,0 +1,93 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nimbus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nimbus}
+      POSTGRES_DB: ${POSTGRES_DB:-nimbus_app}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nimbus} -d ${POSTGRES_DB:-nimbus_app}"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  domain:
+    build:
+      context: .
+      dockerfile: docker/domain.Dockerfile
+    environment:
+      DOMAIN_DATABASE_URL: postgresql://${POSTGRES_USER:-nimbus}:${POSTGRES_PASSWORD:-nimbus}@postgres:5432/nimbus_domain
+      DOMAIN_IDENTITIES_PATH: /app/data/service_state.json
+      DOMAIN_TOKENS: ${DOMAIN_TOKENS:-}
+      DOMAIN_FAULT_MODE: ${DOMAIN_FAULT_MODE:-none}
+      DOMAIN_ALLOW_CONTROL: "1"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
+      OTEL_SERVICE_NAME: nimbus-domain
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18001:8001"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      APP_CONFIG: /app/config/${APP_CONFIG_NAME:-baseline}.yaml
+      APP_DATABASE_URL: postgresql://${POSTGRES_USER:-nimbus}:${POSTGRES_PASSWORD:-nimbus}@postgres:5432/nimbus_app
+      DOMAIN_BASE_URL: http://domain:8001
+      DOMAIN_TOKENS: ${DOMAIN_TOKENS:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com/v1}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-http://ollama:11434}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-bge-m3}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
+      OTEL_SERVICE_NAME: nimbus-app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./src:/app/src
+      - ./config:/app/config
+      - ./prompts:/app/prompts
+      - ./data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      domain:
+        condition: service_started
+    ports:
+      - "127.0.0.1:18000:8000"
+
+  ollama:
+    image: ollama/ollama:0.6.2
+    volumes:
+      - ollamadata:/root/.ollama
+    ports:
+      - "127.0.0.1:11435:11434"
+
+  ollama-init:
+    image: ollama/ollama:0.6.2
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c", "until ollama list >/dev/null 2>&1; do sleep 2; done; ollama pull bge-m3"]
+    restart: "no"
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "127.0.0.1:16686:16686"
+      - "127.0.0.1:4317:4317"
+
+volumes:
+  pgdata:
+  ollamadata:

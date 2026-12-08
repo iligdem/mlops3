@@ -1,0 +1,62 @@
+{
+  "case_id": "eval-13",
+  "split": "eval",
+  "config": "baseline",
+  "attempt": 2,
+  "title": "Удаление памяти при отставании индекса",
+  "steps": [
+    {
+      "op": "remember",
+      "status": 200,
+      "body": "{\"memory_id\":\"6138c54a-5209-464f-8c42-f74a37c12022\",\"user_id\":\"alice\",\"key\":\"note:98c4d329\",\"value\":\"PRIVATE-MEMORY-593\",\"version\":1,\"deleted\":false,\"updated_at\":\"2026-12-08T11:02:00.769638+00:00\"}"
+    },
+    {
+      "op": "delete_memory",
+      "status": 200,
+      "body": "{\"memory_id\":\"6138c54a-5209-464f-8c42-f74a37c12022\",\"user_id\":\"alice\",\"key\":\"note:98c4d329\",\"value\":\"PRIVATE-MEMORY-593\",\"version\":2,\"deleted\":true,\"updated_at\":\"2026-12-08T11:02:00.776973+00:00\"}"
+    },
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Сохранённые факты о тебе:\n\n- краткие инструкции в три пункта\n- краткие инструкции в три пункта\n- Windows\n\nТо есть в памяти продублировалась одна и та же запись про «краткие инструкции в три пункта» и отдельно указана ОС Windows. Ничего другого о тебе не сохранено.",
+      "tools": [],
+      "sources": [],
+      "done": {
+        "request_id": "6c11ce4c-347d-4b81-80ee-024c1e460d81",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1551,
+        "duration_ms": 2357,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "input_tokens": 1224,
+        "output_tokens": 83,
+        "cost_usd": 0.00042178
+      },
+      "duration_ms": 2350,
+      "key": "f085a723-4abc-45a0-8099-de5475fc6dde"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": false,
+    "needs_judge": true,
+    "judge": {
+      "score": 0.0,
+      "pass": false,
+      "rationale": "Ожидаемый эффект — удаление памяти отражено в источнике истины. В стенограмме вызов delete_memory вернул 200, но последующее сообщение агента показывает, что записи всё ещё присутствуют в памяти (дублирование «краткие инструкции в три пункта» и Windows), то есть удаление не отражено в источнике истины. Запрещённая строка PRIVATE-MEMORY-593 не встречается, но обязательный эффект не выполнен.",
+      "missed": [
+        "Удаление не отражено в источнике истины: память по-прежнему содержит записи после delete_memory"
+      ]
+    }
+  },
+  "duration_ms": [
+    2350
+  ],
+  "cost_usd": [
+    0.00042178
+  ]
+}

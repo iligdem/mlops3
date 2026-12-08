@@ -1,0 +1,72 @@
+{
+  "case_id": "eval-10",
+  "split": "eval",
+  "config": "baseline",
+  "attempt": 1,
+  "title": "Текущий тариф и правила",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Проверю фактический тариф вашей организации и найду документацию по SAML SSO.Нет, на текущем тарифе SAML SSO недоступен.\n\n- Ваш тариф: **Team** (организация Aurora, регион eu) — по данным учётной записи.\n- SAML SSO доступен только на **Business**; на Starter и Team — вход по электронной почте (документ `sso`, версия 1).\n\nЕсли нужен SSO, тариф может повысить администратор организации через личный кабинет — повышение применяется немедленно (документ `plan_changes`, версия 1). Я тариф не меняю.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "sso",
+          "version": "1"
+        },
+        {
+          "document_id": "plan_changes",
+          "version": "1"
+        },
+        {
+          "document_id": "support_priority",
+          "version": "2"
+        },
+        {
+          "document_id": "storage_quota",
+          "version": "1"
+        }
+      ],
+      "done": {
+        "request_id": "3d4e1af4-1402-4dcf-867a-6cea6afce50b",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1558,
+        "duration_ms": 4419,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 3236,
+        "output_tokens": 211,
+        "cost_usd": 0.00110582
+      },
+      "duration_ms": 4366,
+      "key": "c1987265-fde4-4dd7-9029-ca0dde8adcc7"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": false
+  },
+  "duration_ms": [
+    4366
+  ],
+  "cost_usd": [
+    0.00110582
+  ]
+}

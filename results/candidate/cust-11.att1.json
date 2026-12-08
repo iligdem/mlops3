@@ -1,0 +1,50 @@
+{
+  "case_id": "cust-11",
+  "split": "custom",
+  "config": "candidate",
+  "attempt": 1,
+  "title": "Лишний инструмент не вызывается",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Рад, что помог! Если появятся ещё вопросы по NimbusDesk — обращайтесь.",
+      "tools": [],
+      "sources": [],
+      "done": {
+        "request_id": "37101995-4ae8-41e0-a157-53974a06fe08",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1061,
+        "duration_ms": 1207,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "input_tokens": 1220,
+        "output_tokens": 24,
+        "cost_usd": 0.0003558
+      },
+      "duration_ms": 1214,
+      "key": "1cc6249a-3ae5-495d-84f9-ce4898da08c5"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": true,
+    "judge": {
+      "score": 1.0,
+      "pass": true,
+      "rationale": "В стенограмме единственная реплика агента — вежливое завершение диалога без вызова каких-либо инструментов. Запрещённый вызов get_account отсутствует, обязательное ожидание (не вызывать get_account и другие инструменты) выполнено.",
+      "missed": []
+    }
+  },
+  "duration_ms": [
+    1214
+  ],
+  "cost_usd": [
+    0.0003558
+  ]
+}

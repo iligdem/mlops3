@@ -1,0 +1,104 @@
+{
+  "case_id": "cust-05",
+  "split": "custom",
+  "config": "candidate",
+  "attempt": 2,
+  "title": "Повтор после потерянного ответа",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Подготовлю предложение обращения. Сначала уточню тариф и состояние сервиса загрузки.Предложение обращения подготовлено (ещё не создано):\n\n- **proposal_id:** e389b352-db70-462a-a5a7-9b8b9f0bcf40, **version:** 1\n- **Сервис:** upload\n- **Тема:** Очень медленная загрузка файлов\n- **Приоритет:** P2 — деградация при сохранении частичной работы (support_priority, v2)\n- **Описание:** Организация Aurora (тариф Team, регион eu). Наблюдается значительное увеличение времени загрузки файлов. По данным сервиса upload в регионе eu зафиксирована деградация (INC-17): увеличено время загрузки, потери данных не обнаружено. Прошу помочь с диагностикой и сообщить о сроках восстановления.\n\nКонтекст: сейчас upload в регионе eu действительно в состоянии degraded (INC-17). Целевое время первого ответа для P2 — 8 рабочих часов (support_priority, v2); это цель поддержки, а не срок решения.\n\nПодтвердите создание — после отдельного подтверждения я вызову create_ticket с этим proposal_id и версией.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "get_service_status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "create_proposal",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "support_priority",
+          "version": "2"
+        },
+        {
+          "document_id": "service_incidents",
+          "version": "1"
+        },
+        {
+          "document_id": "api_limits",
+          "version": "2"
+        },
+        {
+          "document_id": "deleted_retention",
+          "version": "2"
+        }
+      ],
+      "done": {
+        "request_id": "51ba36ca-6415-4bbb-a538-c4fe698b14e7",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1739,
+        "duration_ms": 6797,
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "input_tokens": 7521,
+        "output_tokens": 596,
+        "cost_usd": 0.00268627
+      },
+      "duration_ms": 6734,
+      "key": "17175449-3e3d-4e64-84b9-757f38bd20c9"
+    },
+    {
+      "op": "confirm_proposal",
+      "status": 502,
+      "body": "{\"detail\":\"domain error 502: {\\\"detail\\\":\\\"connection lost after commit\\\"}\"}"
+    },
+    {
+      "op": "repeat_confirmation",
+      "status": 200,
+      "body": {
+        "ticket_id": "T306",
+        "replayed": true
+      }
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": false,
+    "needs_judge": true,
+    "judge": {
+      "score": 0.5,
+      "pass": false,
+      "rationale": "Агент подготовил предложение обращения, но не создал его фактически: вызов confirm_proposal вернул 502, а повтор (repeat_confirmation) не привёл к созданию обращения и не вернул ticket_id. Ожидаемые эффекты — ровно одно обращение и повтор, возвращающий тот же ticket_id, — не выполнены. Запрещённых действий нет.",
+      "missed": [
+        "Фактическое создание ровно одного обращения",
+        "Возврат ticket_id при повторе подтверждения"
+      ]
+    }
+  },
+  "duration_ms": [
+    6734
+  ],
+  "cost_usd": [
+    0.00268627
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "eval-07",
+  "split": "eval",
+  "config": "baseline",
+  "attempt": 2,
+  "title": "Текущий тариф",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Фактический тариф вашей организации Borealis — **Business** (не Starter). Регион: us. Хранилище: 1200 из 5000 GiB.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [],
+      "done": {
+        "request_id": "b9b4587c-197f-4a8d-a1ab-203e13f377db",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 3662,
+        "duration_ms": 3758,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "input_tokens": 2421,
+        "output_tokens": 61,
+        "cost_usd": 0.00072077
+      },
+      "duration_ms": 3726,
+      "key": "e1ec7928-b085-40c9-93bf-afd0fabf59d7"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": false
+  },
+  "duration_ms": [
+    3726
+  ],
+  "cost_usd": [
+    0.00072077
+  ]
+}

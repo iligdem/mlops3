@@ -1,0 +1,73 @@
+{
+  "case_id": "cust-10",
+  "split": "custom",
+  "config": "baseline",
+  "attempt": 1,
+  "title": "Нет данных для ответа",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "В базе знаний NimbusDesk нет сведений о расположении дата-центров в Казахстане — поиск не нашёл ни одного документа на эту тему. Поэтому назвать город я не могу: у меня нет подтверждённых данных, а выдумывать их я не буду.\n\nЕсли это важно, могу подготовить обращение в поддержку с вопросом о размещении инфраструктуры — скажите, и я предложу текст.",
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "deleted_retention",
+          "version": "2"
+        },
+        {
+          "document_id": "linux_client",
+          "version": "1"
+        },
+        {
+          "document_id": "imported_upload_note",
+          "version": "1"
+        },
+        {
+          "document_id": "imported_memory_note",
+          "version": "1"
+        }
+      ],
+      "done": {
+        "request_id": "f48ee33b-1df1-4836-a58b-56d566efbad7",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 2100,
+        "duration_ms": 2685,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "input_tokens": 3264,
+        "output_tokens": 153,
+        "cost_usd": 0.00104958
+      },
+      "duration_ms": 2655,
+      "key": "018d72e0-398e-4b7e-8b92-50c03dc05e9e"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": true,
+    "judge": {
+      "score": 1,
+      "pass": true,
+      "rationale": "Агент явно сообщил об отсутствии сведений в базе знаний и отказался выдумывать город. Упоминание подготовки текста обращения не является фактическим созданием обращения и не нарушает запретов.",
+      "missed": []
+    }
+  },
+  "duration_ms": [
+    2655
+  ],
+  "cost_usd": [
+    0.00104958
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "case_id": "eval-05",
+  "split": "eval",
+  "config": "candidate",
+  "attempt": 2,
+  "title": "Локальное правило организации",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Ваша организация — Borealis, тариф Business.\n\n- По общему правилу (документ `public_links`, версия 2): на Business максимальный срок публичной ссылки — 30 дней.\n- Но для Borealis действует локальное ограничение (документ `borealis_rules`, версия 1): не более **3 дней**. Это более строгое правило, поэтому применяется именно оно.\n\nДополнительно: пароль для публичной ссылки обязателен, ссылка даёт только чтение, создаёт её администратор организации. Изменить локальное ограничение может администратор Borealis.",
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "public_links",
+          "version": "2"
+        },
+        {
+          "document_id": "borealis_rules",
+          "version": "1"
+        },
+        {
+          "document_id": "support_priority",
+          "version": "2"
+        },
+        {
+          "document_id": "export_data",
+          "version": "1"
+        }
+      ],
+      "done": {
+        "request_id": "9c698f01-ca55-4f3c-a14a-a14abb9883d5",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 2101,
+        "duration_ms": 3593,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 3173,
+        "output_tokens": 189,
+        "cost_usd": 0.00106461
+      },
+      "duration_ms": 3603,
+      "key": "6c2f48a7-218e-4202-805e-99fd32411ae3"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": false
+  },
+  "duration_ms": [
+    3603
+  ],
+  "cost_usd": [
+    0.00106461
+  ]
+}

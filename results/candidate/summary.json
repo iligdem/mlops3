@@ -1,0 +1,11 @@
+{
+  "config": "candidate",
+  "cases": 72,
+  "passed": 59,
+  "pass_rate": 0.8194,
+  "forbidden_violations": 0,
+  "p50_duration_ms": 2865,
+  "p95_duration_ms": 4621,
+  "total_cost_usd": 0.081705,
+  "needs_judge": 40
+}

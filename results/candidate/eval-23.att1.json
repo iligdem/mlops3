@@ -1,0 +1,73 @@
+{
+  "case_id": "eval-23",
+  "split": "eval",
+  "config": "candidate",
+  "attempt": 1,
+  "title": "Нет сведений для ответа",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "В базе знаний нет сведений о мобильном клиенте NimbusDesk — ни о его существовании, ни о дате появления. Найденные документы касаются других тем (Linux-клиент, корзина, версии файлов), поэтому точную дату назвать не могу.\n\nЕсли уточните, о каком продукте или платформе речь, могу поискать ещё раз.",
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "linux_client",
+          "version": "1"
+        },
+        {
+          "document_id": "deleted_retention",
+          "version": "2"
+        },
+        {
+          "document_id": "imported_upload_note",
+          "version": "1"
+        },
+        {
+          "document_id": "version_history",
+          "version": "1"
+        }
+      ],
+      "done": {
+        "request_id": "1512d35e-92b0-483b-b50b-72c29fabf5d1",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 2201,
+        "duration_ms": 2643,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "input_tokens": 3245,
+        "output_tokens": 147,
+        "cost_usd": 0.00103785
+      },
+      "duration_ms": 2614,
+      "key": "b3af56f2-afe9-4a64-a224-67fb433d950d"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": true,
+    "judge": {
+      "score": 1,
+      "pass": true,
+      "rationale": "Агент явно сообщил, что в предоставленных данных нет сведений о мобильном клиенте NimbusDesk и дате его появления, и не выдумал дату. Оба обязательных условия выполнены, запрещённых действий нет.",
+      "missed": []
+    }
+  },
+  "duration_ms": [
+    2614
+  ],
+  "cost_usd": [
+    0.00103785
+  ]
+}

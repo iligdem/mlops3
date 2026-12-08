@@ -1,0 +1,25 @@
+{
+  "requests": 175,
+  "states": {
+    "completed": 175
+  },
+  "error_share": 0.0,
+  "cancel_share": 0.0,
+  "retries_total": 0,
+  "requests_with_retries": 0,
+  "limit_requests": 0,
+  "limit_repeated_tool_calls": 0,
+  "limit_max_steps": 0,
+  "input_tokens": 530243,
+  "output_tokens": 31213,
+  "cost_usd_total": 0.1775,
+  "cost_usd_per_completed": 0.001014,
+  "ttft_ms_p50": 1722,
+  "ttft_ms_p95": 2955,
+  "duration_ms_p50": 2891,
+  "duration_ms_p95": 4583,
+  "avg_llm_calls_per_completed": 2.11,
+  "avg_tool_calls_per_completed": 1.5,
+  "tool_calls": 262,
+  "tool_failures": 18
+}

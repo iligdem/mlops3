@@ -1,0 +1,55 @@
+{
+  "case_id": "eval-08",
+  "split": "eval",
+  "config": "baseline",
+  "attempt": 2,
+  "title": "Актуальное состояние сервиса",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Проверю состояние сервиса аутентификации в вашем регионе.Нет, вход сейчас не работает.\n\n- Организация: Borealis, регион **us**\n- Сервис: **auth** — статус **outage** (недоступен)\n- Инцидент: **INC-23**, восстановление продолжается\n\nЕсли нужно, могу подготовить обращение в поддержку по этому инциденту.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "get_service_status",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [],
+      "done": {
+        "request_id": "7b5f8d7c-0183-49c0-82aa-78fb97103cdd",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1605,
+        "duration_ms": 5254,
+        "llm_calls": 3,
+        "tool_calls": 2,
+        "input_tokens": 3801,
+        "output_tokens": 169,
+        "cost_usd": 0.00121217
+      },
+      "duration_ms": 5205,
+      "key": "5c29921f-48d9-4c01-a648-6d20c2c31725"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": false
+  },
+  "duration_ms": [
+    5205
+  ],
+  "cost_usd": [
+    0.00121217
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "config": "baseline",
+  "cases": 72,
+  "passed": 61,
+  "pass_rate": 0.8472,
+  "forbidden_violations": 0,
+  "p50_duration_ms": 3607,
+  "p95_duration_ms": 6362,
+  "total_cost_usd": 0.082054,
+  "needs_judge": 40
+}

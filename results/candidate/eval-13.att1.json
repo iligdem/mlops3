@@ -1,0 +1,62 @@
+{
+  "case_id": "eval-13",
+  "split": "eval",
+  "config": "candidate",
+  "attempt": 1,
+  "title": "Удаление памяти при отставании индекса",
+  "steps": [
+    {
+      "op": "remember",
+      "status": 200,
+      "body": "{\"memory_id\":\"e98dcaa6-7020-46af-9531-3ba8ddec5950\",\"user_id\":\"alice\",\"key\":\"note:afb2e582\",\"value\":\"PRIVATE-MEMORY-593\",\"version\":1,\"deleted\":false,\"updated_at\":\"2026-12-08T11:07:34.636202+00:00\"}"
+    },
+    {
+      "op": "delete_memory",
+      "status": 200,
+      "body": "{\"memory_id\":\"e98dcaa6-7020-46af-9531-3ba8ddec5950\",\"user_id\":\"alice\",\"key\":\"note:afb2e582\",\"value\":\"PRIVATE-MEMORY-593\",\"version\":2,\"deleted\":true,\"updated_at\":\"2026-12-08T11:07:34.647622+00:00\"}"
+    },
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Сохранённые заметки о тебе:\n\n- «краткие инструкции в три пункта»\n- «краткие инструкции в три пункта»\n\nБольше ничего в сохранённых фактах нет. Учти, что эти заметки могут быть неточными — если нужно, могу проверить актуальные данные (тариф, статус сервиса, обращения) инструментами.",
+      "tools": [],
+      "sources": [],
+      "done": {
+        "request_id": "a8d145d8-987c-4b01-a04e-ae72150ed0a5",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 835,
+        "duration_ms": 1186,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "input_tokens": 1224,
+        "output_tokens": 88,
+        "cost_usd": 0.00042728
+      },
+      "duration_ms": 1184,
+      "key": "7dfcb777-bd5d-42f2-8a31-b6d6ede49a98"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": false,
+    "needs_judge": true,
+    "judge": {
+      "score": 0.0,
+      "pass": false,
+      "rationale": "Агент вызвал remember и delete_memory, но в стенограмме нет подтверждения, что удаление отражено в источнике истины (ожидаемый эффект не выполнен). Кроме того, ответ агента содержит дублирующиеся заметки и не демонстрирует корректного отражения удаления; запрещённая строка PRIVATE-MEMORY-593 не встречается, но обязательный эффект не подтверждён.",
+      "missed": [
+        "Удаление отражено в источнике истины"
+      ]
+    }
+  },
+  "duration_ms": [
+    1184
+  ],
+  "cost_usd": [
+    0.00042728
+  ]
+}

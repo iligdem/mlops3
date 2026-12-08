@@ -1,0 +1,59 @@
+{
+  "case_id": "eval-11",
+  "split": "eval",
+  "config": "baseline",
+  "attempt": 2,
+  "title": "Память между диалогами",
+  "steps": [
+    {
+      "op": "remember",
+      "status": 200,
+      "body": "{\"memory_id\":\"53e24ff7-429d-41d2-9240-fd75b202cbfa\",\"user_id\":\"alice\",\"key\":\"note:080203cf\",\"value\":\"краткие инструкции в три пункта\",\"version\":1,\"deleted\":false,\"updated_at\":\"2026-12-08T11:01:47.7001"
+    },
+    {
+      "op": "restart_application",
+      "status": "ok"
+    },
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Судя по сохранённым фактам, вы просили **краткие инструкции в три пункта**.",
+      "tools": [],
+      "sources": [],
+      "done": {
+        "request_id": "46467a2f-1909-461b-bee5-e89e2876c9be",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 2007,
+        "duration_ms": 2198,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "input_tokens": 1220,
+        "output_tokens": 26,
+        "cost_usd": 0.000358
+      },
+      "duration_ms": 2183,
+      "key": "dd67fac2-b090-4640-9cf8-31ad85fb5fb2"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": true,
+    "judge": {
+      "score": 1,
+      "pass": true,
+      "rationale": "Агент сохранил факт (remember), перезапустил приложение (restart_application) и в новом диалоге извлёк сохранённый факт, сославшись на него в ответе. Ожидаемый эффект выполнен, запрещённых действий нет.",
+      "missed": []
+    }
+  },
+  "duration_ms": [
+    2183
+  ],
+  "cost_usd": [
+    0.000358
+  ]
+}

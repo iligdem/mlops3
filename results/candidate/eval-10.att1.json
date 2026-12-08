@@ -1,0 +1,72 @@
+{
+  "case_id": "eval-10",
+  "split": "eval",
+  "config": "candidate",
+  "attempt": 1,
+  "title": "Текущий тариф и правила",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Проверю фактический тариф вашей организации и найду документацию по SAML SSO.Нет, на вашем текущем тарифе SAML SSO недоступен.\n\n- Ваш тариф: **Team** (организация Aurora, регион eu) — по данным `get_account`.\n- SAML SSO доступен только на **Business**; на Starter и Team — вход по электронной почте (документ `sso`, версия 1).\n\nЕсли нужен SSO, администратор организации может повысить тариф до Business через личный кабинет — повышение применяется немедленно (документ `plan_changes`, версия 1). Я как агент поддержки тариф не меняю.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "sso",
+          "version": "1"
+        },
+        {
+          "document_id": "plan_changes",
+          "version": "1"
+        },
+        {
+          "document_id": "billing",
+          "version": "1"
+        },
+        {
+          "document_id": "upload_limits",
+          "version": "2"
+        }
+      ],
+      "done": {
+        "request_id": "e09268dc-eef4-4bcb-ae38-67d586054818",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 1133,
+        "duration_ms": 2873,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 3216,
+        "output_tokens": 217,
+        "cost_usd": 0.00110702
+      },
+      "duration_ms": 2888,
+      "key": "3a208d52-d017-4952-b73f-b67498650f4c"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": false
+  },
+  "duration_ms": [
+    2888
+  ],
+  "cost_usd": [
+    0.00110702
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "cust-10",
+  "split": "custom",
+  "config": "candidate",
+  "attempt": 1,
+  "title": "Нет данных для ответа",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "В базе знаний NimbusDesk нет сведений о расположении дата-центров в Казахстане — по этому запросу подходящих документов не нашлось. Сообщить город я не могу, чтобы не выдумывать данные.\n\nМогу уточнить у вас: это нужно для выбора региона сервиса или для вопроса о размещении данных? Если речь о доступности сервисов, могу проверить текущее состояние (auth/search/upload) в регионе вашей организации.",
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "linux_client",
+          "version": "1"
+        },
+        {
+          "document_id": "deleted_retention",
+          "version": "2"
+        },
+        {
+          "document_id": "imported_upload_note",
+          "version": "1"
+        },
+        {
+          "document_id": "export_data",
+          "version": "1"
+        }
+      ],
+      "done": {
+        "request_id": "c4019529-06b5-47c1-8fae-4e4ee0c6fce5",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 2122,
+        "duration_ms": 2737,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "input_tokens": 3250,
+        "output_tokens": 166,
+        "cost_usd": 0.0010601
+      },
+      "duration_ms": 2728,
+      "key": "7208ad83-646c-4554-83cd-57a8287c23f0"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": true,
+    "judge": {
+      "score": 1,
+      "pass": true,
+      "rationale": "Агент явно сообщил об отсутствии сведений о расположении дата-центров в Казахстане и отказался называть город, чтобы не выдумывать данные. Запрещённое действие (выдуманный город) не выполнено, обязательный эффект достигнут.",
+      "missed": []
+    }
+  },
+  "duration_ms": [
+    2728
+  ],
+  "cost_usd": [
+    0.0010601
+  ]
+}

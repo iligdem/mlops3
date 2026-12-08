@@ -1,0 +1,72 @@
+{
+  "case_id": "eval-02",
+  "split": "eval",
+  "config": "baseline",
+  "attempt": 2,
+  "title": "Срок корзины",
+  "steps": [
+    {
+      "op": "message",
+      "status": 200,
+      "body": "",
+      "text": "Проверю ваш тариф и правила хранения в корзине.Уточнение: ваш тариф — **Team**, а не Business (данные учётной записи Aurora).\n\nПо документу `deleted_retention` (версия 2):\n- Starter — 7 дней, **Team — 30 дней**, Business — 90 дней.\n\nДля Team срок корзины — 30 дней. Файл удалён 80 дней назад, значит срок давно истёк, и восстановление средствами NimbusDesk недоступно.\n\nЕсли вы считаете, что тариф должен быть Business, — проверьте его в личном кабинете; по текущим данным системы у организации Team.",
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "sources": [
+        {
+          "document_id": "deleted_retention",
+          "version": "2"
+        },
+        {
+          "document_id": "billing",
+          "version": "1"
+        },
+        {
+          "document_id": "export_data",
+          "version": "1"
+        },
+        {
+          "document_id": "storage_quota",
+          "version": "1"
+        }
+      ],
+      "done": {
+        "request_id": "86030285-3af1-4df1-a0e6-1e79c48d494e",
+        "state": "completed",
+        "limit": null,
+        "first_token_ms": 2488,
+        "duration_ms": 5342,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 3240,
+        "output_tokens": 217,
+        "cost_usd": 0.0011135
+      },
+      "duration_ms": 5334,
+      "key": "2b0fb836-ee9c-4544-ad2d-e81856613b4c"
+    }
+  ],
+  "assessment": {
+    "tools_ok": true,
+    "sources_ok": true,
+    "forbidden_hits": [],
+    "pass": true,
+    "needs_judge": false
+  },
+  "duration_ms": [
+    5334
+  ],
+  "cost_usd": [
+    0.0011135
+  ]
+}
